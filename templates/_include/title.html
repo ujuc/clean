@@ -8,7 +8,7 @@
   </div>
   <div>
     {% for name, link, fa in SOCIAL %}
-    <span id="social-{{ name|lower }}"><a href="{{ link }}"><em class="fa-brands fa-{{ fa }}"></em></a></span>
+    <span id="social-{{ name|lower }}"><a href="{{ link }}" aria-label="{{ name }}"><em class="fa-brands fa-{{ fa }}"></em></a></span>
     {% endfor %}
   </div>
   </div>

@@ -2,18 +2,15 @@
 
 {% block content %}
 <div class="row">
-  {% for year in range(END_YEAR, 2011, -1) %}
+  {% for year, items in dates|groupby('date.year')|reverse %}
   <div class="container">
     <div class="archive-title">
       <em class="fa-solid fa-square-pen"></em> {{ year }}
     </div>
-    {% for article in articles %}
-      {% set article_year = article.date.strftime("%Y")|int %}
-      {% if article_year == year %}
-        <div class="archive-body" style="padding-left: 1em;">
-          <em class="fa-solid fa-cloud-arrow-up"></em> <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
-        </div>
-      {% endif %}
+    {% for article in items %}
+      <div class="archive-body" style="padding-left: 1em;">
+        <em class="fa-solid fa-cloud-arrow-up"></em> <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+      </div>
     {% endfor %}
   </div>
   {% endfor %}

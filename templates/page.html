@@ -1,9 +1,5 @@
 {% extends "shell.html" %}
 
-{% block article_head %}
-  <meta name="keywords" content="{{ page.tags|join(', ') }}">
-{% endblock %}
-
 {% block title %}
 /{{ page.title }}
 {% endblock %}
@@ -15,20 +11,16 @@
     <div class="article-title">{{ page.title }}</div>
 
   <!-- Meta -->
-    {% if page.date or page.modified or page.category or page.tags %}
+    {% if page.date or page.tags %}
     <div class="article-meta">
       {% if page.date %}
       <em class="fa-regular fa-calendar-plus"></em>
         {{ page.date.strftime('%Y-%m-%d') }}
         {% if page.modified %} / <em class="fa-solid fa-arrows-rotate"></em> {{ page.modified.strftime('%Y-%m-%d') }} {% endif %}
       {% endif %}
-      {% if page.category %}
-      <em class="fa-solid fa-ellipsis-vertical"></em>
-      <em class="fa-solid fa-folder-open"></em>
-        <a href="{{ SITEURL }}/{{ page.category.url }}">{{ page.category }}</a>
-      {% endif %}
+      {# no category: Pelican builds category index pages for articles only #}
       {% if page.tags %}
-      <em class="fa-solid fa-ellipsis-vertical"></em>
+      {% if page.date %}<em class="fa-solid fa-ellipsis-vertical"></em>{% endif %}
       <em class="fa-solid fa-tags"></em>
         {% for tag in page.tags %}
         <a href="{{ SITEURL }}/{{ tag.url }}" class="article_tag">{{ tag }}</a>
