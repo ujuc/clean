@@ -4,38 +4,42 @@
   <head>
     <!-- Meta -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="{{ AUTHOR }}">
 
     <meta property="og:site_name" content="{{ SITENAME }}">
-    <meta property="og:type" content="website">
-    <meta property="inLanguage" content="ko-KR">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:image" content="{{ SITEURL }}/{{ USER_LOGO_URL }}">
 
     <!-- Twitter Card data-->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:site" content="{{ SITENAME }}">
+    <meta name="twitter:site" content="@{{ TWITTER_USERNAME }}">
+    <meta name="twitter:image" content="{{ SITEURL }}/{{ USER_LOGO_URL }}">
 
     {% if article %}
-    <meta name="keyward" content="{{ article.tags|join(',') }}">
-    <meta property="og:title" content="{{ article.title|striptags }}">
-    <meta name="twitter:title" content="{{ article.title|striptags }}">
-    <meta itemprop="name" content="{{ article.title|striptags }}">
-    <meta name="description" content="{{ article.summary|striptags }}">
-    <meta property="og:description" content="{{ article.summary|striptags }}">
-    <meta name="twitter:description" content="{{ article.summary|striptags }}">
-    <meta itemprop="description" content="{{ article.summary|striptags }}">
+    <meta property="og:type" content="article">
+    <meta name="keywords" content="{{ article.tags|join(',')|e }}">
+    <meta property="og:title" content="{{ article.title|striptags|e }}">
+    <meta name="twitter:title" content="{{ article.title|striptags|e }}">
+    <meta name="description" content="{{ article.summary|striptags|e }}">
+    <meta property="og:description" content="{{ article.summary|striptags|e }}">
+    <meta name="twitter:description" content="{{ article.summary|striptags|e }}">
     <meta property="og:url" content="{{ SITEURL }}/{{ article.url }}">
     <meta property="article:published_time" content="{{ article.date.isoformat() }}">
       {% if article.modified %}
     <meta property="article:modified_time" content="{{ article.modified.isoformat() }}">
       {% endif %}
       {% for tag in article.tags %}
-    <meta property="article:tag" content="{{ tag }}">
+    <meta property="article:tag" content="{{ tag|e }}">
       {% endfor %}
     {% else %}
-    <meta name="description" content="Anythink, Everythink!">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ SITENAME }}">
     <meta name="twitter:title" content="{{ SITENAME }}">
-    <meta name="twitter:description" content="Anythink, Everythink!">
+    <meta name="description" content="{{ SITESUBTITLE }}">
+    <meta property="og:description" content="{{ SITESUBTITLE }}">
+    <meta name="twitter:description" content="{{ SITESUBTITLE }}">
+    <meta property="og:url" content="{{ SITEURL }}/{{ output_file }}">
     {% endif %}
 
     <!-- Title -->
@@ -44,6 +48,7 @@
     </title>
 
     {% include "_include/head.html" %}
+    {% block head %}{% endblock %}
     {% include "_include/ga.html" %}
     {% include "_include/gads.html" %}
   </head>
@@ -78,8 +83,6 @@
     {% include "_include/footer.html" %}
     </div>
 
-    <!-- Javascript -->
-    {% include "_include/js.html" %}
     <div id="js" class="contents">
     {% block js %}
     {% endblock %}
