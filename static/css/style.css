@@ -1,6 +1,4 @@
 /* Font */
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap");
 
 @font-face {
     font-family: "ChusaLove";
@@ -8,6 +6,7 @@
         format("woff2");
     font-weight: 400;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -16,6 +15,7 @@
         format("woff");
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }
 
 /* Var */
@@ -30,10 +30,14 @@
 
 a,
 a:link,
-a:visited,
-a:hover {
+a:visited {
     color: #000000;
     text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+    text-decoration: underline;
 }
 
 div.article-text dl {
@@ -67,19 +71,23 @@ img {
 
 blockquote {
     font-size: 0.9rem;
-    color: #649098;
+    color: #4a6f76;
 }
 
-table,
-th,
-td {
+.article-text table:not(.footnote),
+.article-text table:not(.footnote) th,
+.article-text table:not(.footnote) td {
     border: 0.1rem solid lightgray;
-    background: white;
     padding: 0.3rem;
 }
 
-article div.gist {
-    line-height: 0.875rem;
+.article-text table.footnote td {
+    padding: 0.3rem;
+}
+
+.highlighttable td {
+    border: 0;
+    background: transparent;
 }
 
 h1,
@@ -214,10 +222,5 @@ h6 {
 
 #site-footer {
     font-size: 0.8rem;
-    color: #93a1a1;
-}
-
-#social {
-    font-size: 1rem;
-    margin-right: 0.2rem;
+    color: #6c757d;
 }
