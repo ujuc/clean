@@ -26,11 +26,9 @@ clean/
     │   ├── gads.html            # Google AdSense
     │   ├── giscus.html          # Giscus comments
     │   ├── head.html            # HTML head section
-    │   ├── js.html              # JavaScript includes
     │   ├── nav.html             # Navigation menu
     │   ├── pagination.html      # Page navigation
-    │   ├── title.html           # Site title display
-    │   └── utterances.html      # Utterances comments
+    │   └── title.html           # Site title display
     ├── archives.html        # Archive page template
     ├── article.html         # Individual article template
     ├── categories.html      # Categories index template
@@ -38,6 +36,7 @@ clean/
     ├── index.html           # Homepage template
     ├── page.html            # Static page template
     ├── pages.html           # Pages directory listing template
+    ├── period_archives.html # Year/month/day archives (extends archives.html)
     ├── shell.html           # Base template (extends all others)
     ├── tag.html             # Single tag template
     └── tags.html            # Tags index template
@@ -46,10 +45,13 @@ clean/
 ## Key Features
 
 ### Typography & Fonts
-- **Korean Fonts**: NanumSquareNeo for body text
-- **Decorative Fonts**: ChusaLove for site title, Binggrae for article titles
-- **English Fonts**: IBM Plex Sans for headers
-- **Font Loading**: Google Fonts and Naver fonts integration
+- **Body**: Nanum Gothic Coding, 0.9rem (Google Fonts)
+- **Decorative**: ChusaLove for site title, Binggrae for article titles
+  (noonfonts on jsDelivr, `font-display: swap`)
+- **Headers**: IBM Plex Sans 400/700 (Google Fonts)
+- **Code**: Ubuntu Mono with Nanum Gothic Coding fallback
+- **Font Loading**: one Google Fonts `<link>` with preconnect in
+  `_include/head.html`; no CSS `@import`
 
 ### Responsive Design
 - Bootstrap-based responsive grid system
@@ -63,9 +65,8 @@ clean/
 - Article metadata with published/modified dates
 
 ### Comment Systems
-- Giscus integration for GitHub-based comments
-- Utterances support as alternative
-- Conditional loading based on configuration
+- Giscus only (`data-lang="ko"`, `data-loading="lazy"`), enabled by `GISCUS`
+  in publishconf.py
 
 ### Analytics & Monetization
 - Google Analytics integration
@@ -92,17 +93,24 @@ The theme uses CSS custom properties for easy customization:
   --article-title-font: 'Binggrae', serif;
   --article-title-font-size: 1.8rem;
   --header-font: 'IBM Plex Sans', sans-serif;
-  --body-font: 'NanumSquareNeo', sans-serif;
-  --body-font-size: .95rem;
+  --body-font: 'Nanum Gothic Coding', sans-serif;
+  --body-font-size: 0.9rem;
+  /* pygments.css */
+  --code-font: 'Ubuntu Mono', 'Nanum Gothic Coding', monospace;
 }
 ```
 
 ## Framework Dependencies
 
 - **Jinja**: fast, expressive, extensible templating engine.
-- **Bootstrap**: Responsive grid and components
-- **Font Awesome**: Icon fonts for UI elements
-- **Pygments**: Syntax highlighting for code blocks
+- **Bootstrap 5.3.9**: CSS only, pinned with SRI; no Bootstrap JS is loaded
+- **Font Awesome**: kit `44208652df` on v7; the version is set in the
+  fontawesome.com kit dashboard, not in this repository
+- **Pygments**: `dracula` token styles generated for `.highlight` (Markdown)
+  and `pre.code` (reStructuredText `.. code::`); the regeneration command is
+  in the header comment of `static/css/pygments.css`
+- **SRI**: only version-pinned jsDelivr assets carry `integrity`; the FA kit,
+  giscus, gtag and AdSense scripts change server-side and cannot
 
 ## Customization Guidelines
 

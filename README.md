@@ -5,8 +5,8 @@
 
 ## Using framework
 
-* http://fortawesome.github.io/Font-Awesome/
-* http://getbootstrap.com/
+* https://fontawesome.com/
+* https://getbootstrap.com/
 
 ## Demo
 
