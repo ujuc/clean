@@ -16,9 +16,12 @@ clean/
 ├── CLAUDE.md              # This documentation file
 ├── README.md              # Basic theme information
 ├── static/                # Static assets
-│   └── css/
-│       ├── pygments.css   # Syntax highlighting styles
-│       └── style.css      # Main theme stylesheet
+│   ├── css/
+│   │   ├── pygments.css   # Syntax highlighting styles
+│   │   └── style.css      # Main theme stylesheet
+│   └── js/
+│       ├── medium-zoom-1.1.0.min.js  # Image zoom, loaded by article.html (see README.md)
+│       └── medium-zoom-LICENSE.txt
 └── templates/             # Jinja2 templates
     ├── _include/          # Reusable template components
     │   ├── footer.html           # Site footer
@@ -37,7 +40,7 @@ clean/
     ├── page.html            # Static page template
     ├── pages.html           # Pages directory listing template
     ├── period_archives.html # Year/month/day archives (extends archives.html)
-    ├── shell.html           # Base template (extends all others)
+    ├── shell.html           # Base template (all others extend it)
     ├── tag.html             # Single tag template
     └── tags.html            # Tags index template
 ```
@@ -127,10 +130,10 @@ When modifying this theme:
 Key Pelican variables used throughout templates:
 
 - `SITENAME`, `AUTHOR` - Site metadata
-- `DEFAULT_LANG` - Language settings (ko-KR)
+- `DEFAULT_LANG` - `<html lang>` value (`ko`)
 - `SITEURL` - Base URL for links
 - `MENU` - Navigation menu items with Font Awesome icons
-- `DISPLAY_PAGES_ON_MENU` - Controls pages link in navigation
+- `PAGE_MENU` - Second menu group rendered after `MENU` (same name/link/icon tuples)
 - `article.title`, `article.summary`, `article.tags` - Article metadata
 - `article.locale_date`, `article.locale_modified` - Localized dates
 - `pages` - Collection of static pages for directory organization
