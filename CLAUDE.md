@@ -64,7 +64,7 @@ clean/
 ### SEO & Social
 - Open Graph meta tags for social sharing
 - Twitter Card support
-- Korean language meta tags (ko-KR)
+- Korean locale meta tag (`og:locale` `ko_KR`)
 - Article metadata with published/modified dates
 
 ### Comment Systems
@@ -120,10 +120,7 @@ The theme uses CSS custom properties for easy customization:
 When modifying this theme:
 
 1. **Maintain Korean Typography**: Preserve Korean font selections and sizing
-2. **Respect Template Structure**: Use the established template hierarchy
-3. **Follow Bootstrap Conventions**: Maintain responsive grid patterns
-4. **Update CSS Variables**: Use custom properties for consistent theming
-5. **Test Mobile Layout**: Ensure responsive behavior across devices
+2. **Update CSS Variables**: Use custom properties for consistent theming
 
 ## Template Variables
 
@@ -143,5 +140,6 @@ Key Pelican variables used throughout templates:
 This theme integrates with the main blog's configuration:
 - Uses Korean timezone (Asia/Seoul)
 - Supports both Markdown and reStructuredText
-- Compatible with Mermaid.js diagrams
+- Loads nothing for diagrams: the blog's `md_pele` Markdown extension adds its
+  own Pele script to content that has a mermaid fence
 - Works with custom CLI management tools
